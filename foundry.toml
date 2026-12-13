@@ -1,0 +1,22 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+test = "test"
+script = "script"
+solc_version = "0.8.39"
+remappings = [
+    "forge-std/=lib/forge-std/src/",
+    "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+]
+
+[profile.default.fuzz]
+runs = 256
+
+# CI profile: FOUNDRY_PROFILE=ci forge test
+[profile.ci.fuzz]
+runs = 10000
+
+[profile.ci.invariant]
+runs = 256
+depth = 100

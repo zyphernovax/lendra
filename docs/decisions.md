@@ -81,8 +81,8 @@ Change the status to `confirmed` (with the date) or `changed`, with a note. Clau
 | Decision | Default | Confirm by | Status | Note |
 | --- | --- | --- | --- | --- |
 | Feed numbers in 4.7 | From memory | Week 1, task 0 | unconfirmed | Record each address, heartbeat, deviation and decimals, with a link |
-| Chain | Ethereum Sepolia with mock feeds; real feeds only in mainnet-fork tests | Phase 1 | unconfirmed | |
-| Compiler | Latest stable Solidity 0.8.x | Phase 1 | unconfirmed | |
+| Chain | Ethereum Sepolia with mock feeds; real feeds only in mainnet-fork tests | Phase 1 | confirmed 2026-12-13 | |
+| Compiler | Latest stable Solidity 0.8.x | Phase 1 | confirmed 2026-12-13 | Pinned to 0.8.39, the newest 0.8 patch. 0.9.0 exists but is a new major line; the spec pins 0.8.x and OpenZeppelin 5.7.0 targets 0.8 |
 | Pause | 72 hours; guardian is a Safe, with an optional pause-only bot | Phase 8 | unconfirmed | |
 | Pause cooldown | Equal to `pauseDuration` | Phase 8 | unconfirmed | R-C |
 | Secondary oracle | Chainlink ETH/BTC x BTC/USD, tolerance 3 percent | Before phase 9 | unconfirmed | Depends on task 0 |

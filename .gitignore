@@ -7,3 +7,7 @@ secrets/
 CLAUDE.local.md
 .claude/wip
 .claude/settings.local.json
+
+# Foundry
+out/
+cache/

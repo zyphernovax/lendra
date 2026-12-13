@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  foundry:
+    name: Foundry (fmt, build, test)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+
+      - name: Show Forge version
+        run: forge --version
+
+      - name: Check formatting
+        run: forge fmt --check
+
+      - name: Build
+        run: forge build --sizes
+
+      - name: Test (ci profile)
+        run: forge test -vvv
+        env:
+          FOUNDRY_PROFILE: ci
+
+  slither:
+    name: Slither
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      # Slither fails on a project with no contracts, so skip it until src/ has Solidity files.
+      - name: Check for contracts
+        id: contracts
+        run: |
+          if find src -name '*.sol' | grep -q .; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "No Solidity files in src/; skipping Slither."
+          fi
+
+      - name: Run Slither
+        if: steps.contracts.outputs.present == 'true'
+        uses: crytic/slither-action@v0.4.2
+        with:
+          target: .
