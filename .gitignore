@@ -1,0 +1,9 @@
+# Secrets
+.env
+.env.*
+secrets/
+
+# Claude Code
+CLAUDE.local.md
+.claude/wip
+.claude/settings.local.json
